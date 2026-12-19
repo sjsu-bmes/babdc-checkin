@@ -10,6 +10,7 @@ export default async function Home() {
       <main>
         {role ? (
           <>
+            <p className="eyebrow">Check-in</p>
             <h1>Find an attendee</h1>
             <SearchForm />
           </>

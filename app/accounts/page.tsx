@@ -19,11 +19,12 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <Header email={email} role={role} />
+      <Header email={email} role={role} current="accounts" />
       <main>
+        <p className="eyebrow">Leads only</p>
         <h1>Staff accounts</h1>
         {failed && <p className="error">That change did not go through.</p>}
-        <ul className="list">
+        <ul className="cards">
           {accounts.map((a) => (
             <li key={a.user_id}>
               <strong>{a.email}</strong>
@@ -47,7 +48,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
                   )}
                   <form action={a.role ? setRole : rejectAccount}>
                     <input type="hidden" name="userId" value={a.user_id} />
-                    <button>{a.role ? "Remove access" : "Reject"}</button>
+                    <button className="secondary">{a.role ? "Remove access" : "Reject"}</button>
                   </form>
                 </div>
               )}
