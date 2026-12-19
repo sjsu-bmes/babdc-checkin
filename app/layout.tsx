@@ -6,7 +6,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "BABDC Check-in",
-  icons: { icon: "/logo.webp" },
+  // Square icons from the conference website. The logo itself is not square, so it would stretch.
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   robots: { index: false, follow: false },
 };
 
