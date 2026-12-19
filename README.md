@@ -40,6 +40,12 @@ Sign-up confirmation emails are caught locally at http://127.0.0.1:54324.
 
 The database enforces this (`supabase/migrations`), not only the screens.
 
+## Approval emails
+
+A lead turns them on per lead under Staff accounts. The server needs `SUPABASE_SECRET_KEY`,
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` and `APP_URL` (see `.env.example`).
+Without them no email is sent. Locally, `npm run env:local` points them at the test inbox.
+
 ## Setting up a hosted Supabase project (not done yet)
 
 - Keep email confirmation on, and set the minimum password length to 10.
