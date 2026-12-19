@@ -32,7 +32,7 @@ export default async function AttendeePage({ params }: { params: Promise<{ id: s
       <Header email={email} role={role} />
       <main>
         <h1>{a.name}</h1>
-        <dl>
+        <dl className="card">
           {details
             .filter(([, value]) => value)
             .map(([term, value]) => (

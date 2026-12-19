@@ -31,7 +31,7 @@ export function SearchForm() {
                 ? "Showing the first 50. Type more to narrow it down."
                 : `${state.results.length} found`}
           </p>
-          <ul className="list">
+          <ul className="cards">
             {state.results.map((a) => (
               <li key={a.id}>
                 <Link href={`/attendees/${a.id}`} prefetch={false}>

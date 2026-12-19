@@ -1,17 +1,22 @@
 import Link from "next/link";
 import type { Role } from "@/lib/viewer";
 import { signOut } from "./actions";
+import { Brand } from "./brand";
 
-export function Header({ email, role }: { email?: string; role: Role | null }) {
+export function Header({ email, role, current }: { email?: string; role: Role | null; current?: "accounts" }) {
   return (
-    <header>
-      <Link href="/">BABDC Check-in</Link>
+    <header className="site">
+      <div className="bar">
+      <Brand />
       <div className="row">
-        {role === "lead" && <Link href="/accounts">Staff accounts</Link>}
+        {role === "lead" && <Link href="/accounts" className="nav" aria-current={current === "accounts" ? "page" : undefined}>
+            Staff accounts
+          </Link>}
         <span className="muted">{email}</span>
         <form action={signOut}>
-          <button>Sign out</button>
+          <button className="secondary">Sign out</button>
         </form>
+      </div>
       </div>
     </header>
   );
