@@ -166,3 +166,4 @@ vite.config.ts.timestamp-*
 *.ods
 exports/
 data/
+next-env.d.ts
