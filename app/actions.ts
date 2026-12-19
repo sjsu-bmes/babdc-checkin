@@ -84,3 +84,14 @@ export async function setAttendance(form: FormData) {
   revalidatePath(path);
   redirect(data ? path : `${path}?note=already`);
 }
+
+export async function setApprovalNotices(form: FormData) {
+  const supabase = await supabaseServer();
+  const { error } = await supabase.rpc("set_approval_notices", {
+    target: field(form, "userId"),
+    enabled: field(form, "enabled") === "true",
+  });
+  if (error) redirect("/accounts?failed=1");
+  revalidatePath("/accounts");
+  redirect("/accounts");
+}

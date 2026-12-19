@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-// Always acts as the signed-in person, so the database rules apply. The app has no admin key.
+// Always acts as the signed-in person, so the database rules apply.
 export async function supabaseServer() {
   const store = await cookies();
   return createServerClient(

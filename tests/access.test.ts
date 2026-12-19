@@ -141,3 +141,35 @@ describe("check-in", () => {
     expect((await set(clients.lead, false)).data).toBe(true);
   });
 });
+
+describe("approval emails", () => {
+  it("only leads can choose who gets them", async () => {
+    const target = await userId(clients.lead);
+    for (const who of ["pending", "registration", "advisor"]) {
+      const { error } = await clients[who].rpc("set_approval_notices", { target, enabled: true });
+      expect(error).not.toBeNull();
+    }
+  });
+
+  it("lead addresses cannot be read through the app's public access", async () => {
+    const target = await userId(clients.pending);
+    expect((await client().rpc("claim_approval_notice", { target })).error).not.toBeNull();
+    expect((await clients.pending.rpc("claim_approval_notice", { target })).error).not.toBeNull();
+    expect((await clients.lead.rpc("claim_approval_notice", { target })).error).not.toBeNull();
+  });
+
+  it("names the chosen leads once per new account", async () => {
+    const target = await userId(clients.lead);
+    await clients.lead.rpc("set_approval_notices", { target, enabled: true });
+    const { data } = await admin.auth.admin.createUser({
+      email: `notice-${Date.now()}@example.test`,
+      password: FAKE_PASSWORD,
+      email_confirm: true,
+    });
+    const first = await admin.rpc("claim_approval_notice", { target: data.user!.id });
+    expect(first.data?.map((r: { recipient: string }) => r.recipient)).toEqual(["lead@example.test"]);
+    expect((await admin.rpc("claim_approval_notice", { target: data.user!.id })).data).toEqual([]);
+    await clients.lead.rpc("set_approval_notices", { target, enabled: false });
+    await admin.auth.admin.deleteUser(data.user!.id);
+  });
+});
