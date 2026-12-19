@@ -120,3 +120,56 @@ describe("leads", () => {
     expect((await admin.auth.admin.getUserById(data.user!.id)).data.user).toBeNull();
   });
 });
+
+describe("check-in", () => {
+  const target = "00000000-0000-4000-8000-000000000002";
+  const set = (c: SupabaseClient, done: boolean) =>
+    c.rpc("set_attendance", { target, step: "check_in", done });
+
+  it("is refused for signed-out and unapproved people", async () => {
+    expect((await set(client(), true)).error).not.toBeNull();
+    expect((await set(clients.pending, true)).error).not.toBeNull();
+    expect((await clients.pending.rpc("attendance_by", { target })).data).toEqual([]);
+  });
+
+  it("records once, shows who, and can be undone", async () => {
+    await set(clients.lead, false);
+    expect((await set(clients.registration, true)).data).toBe(true);
+    expect((await set(clients.advisor, true)).data).toBe(false);
+    const by = await clients.lead.rpc("attendance_by", { target });
+    expect(by.data?.[0].checked_in_by).toBe("registration@example.test");
+    expect((await set(clients.lead, false)).data).toBe(true);
+  });
+});
+
+describe("approval emails", () => {
+  it("only leads can choose who gets them", async () => {
+    const target = await userId(clients.lead);
+    for (const who of ["pending", "registration", "advisor"]) {
+      const { error } = await clients[who].rpc("set_approval_notices", { target, enabled: true });
+      expect(error).not.toBeNull();
+    }
+  });
+
+  it("lead addresses cannot be read through the app's public access", async () => {
+    const target = await userId(clients.pending);
+    expect((await client().rpc("claim_approval_notice", { target })).error).not.toBeNull();
+    expect((await clients.pending.rpc("claim_approval_notice", { target })).error).not.toBeNull();
+    expect((await clients.lead.rpc("claim_approval_notice", { target })).error).not.toBeNull();
+  });
+
+  it("names the chosen leads once per new account", async () => {
+    const target = await userId(clients.lead);
+    await clients.lead.rpc("set_approval_notices", { target, enabled: true });
+    const { data } = await admin.auth.admin.createUser({
+      email: `notice-${Date.now()}@example.test`,
+      password: FAKE_PASSWORD,
+      email_confirm: true,
+    });
+    const first = await admin.rpc("claim_approval_notice", { target: data.user!.id });
+    expect(first.data?.map((r: { recipient: string }) => r.recipient)).toEqual(["lead@example.test"]);
+    expect((await admin.rpc("claim_approval_notice", { target: data.user!.id })).data).toEqual([]);
+    await clients.lead.rpc("set_approval_notices", { target, enabled: false });
+    await admin.auth.admin.deleteUser(data.user!.id);
+  });
+});

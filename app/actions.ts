@@ -68,3 +68,30 @@ export async function rejectAccount(form: FormData) {
   revalidatePath("/accounts");
   redirect("/accounts");
 }
+
+// The database refuses this unless the caller is approved staff.
+export async function setAttendance(form: FormData) {
+  const supabase = await supabaseServer();
+  const id = field(form, "id");
+  const done = field(form, "done") === "true";
+  const { data, error } = await supabase.rpc("set_attendance", {
+    target: id,
+    step: field(form, "step"),
+    done,
+  });
+  const path = `/attendees/${encodeURIComponent(id)}`;
+  if (error) redirect(`${path}?note=failed`);
+  revalidatePath(path);
+  redirect(data ? path : `${path}?note=already`);
+}
+
+export async function setApprovalNotices(form: FormData) {
+  const supabase = await supabaseServer();
+  const { error } = await supabase.rpc("set_approval_notices", {
+    target: field(form, "userId"),
+    enabled: field(form, "enabled") === "true",
+  });
+  if (error) redirect("/accounts?failed=1");
+  revalidatePath("/accounts");
+  redirect("/accounts");
+}

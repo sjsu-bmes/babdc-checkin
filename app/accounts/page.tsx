@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { label } from "@/lib/attendee";
 import { requireViewer, type Role } from "@/lib/viewer";
-import { rejectAccount, setRole } from "../actions";
+import { rejectAccount, setApprovalNotices, setRole } from "../actions";
 import { Header } from "../header";
 
-type Account = { user_id: string; email: string; confirmed: boolean; role: Role | null };
+type Account = { user_id: string; email: string; confirmed: boolean; role: Role | null; approval_notices: boolean };
 
 const roles: Role[] = ["registration", "advisor", "lead"];
 
@@ -31,6 +31,14 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
               <div className="muted">
                 {a.role ? label(a.role) : a.confirmed ? "Waiting for approval" : "Email not confirmed"}
               </div>
+              {a.role === "lead" && (
+                <form action={setApprovalNotices} className="row">
+                  <input type="hidden" name="userId" value={a.user_id} />
+                  <input type="hidden" name="enabled" value={String(!a.approval_notices)} />
+                  <span>Approval emails: {a.approval_notices ? "On" : "Off"}</span>
+                  <button className="secondary">{a.approval_notices ? "Turn off" : "Turn on"}</button>
+                </form>
+              )}
               {a.user_id !== userId && (
                 <div className="row">
                   {a.confirmed && (
