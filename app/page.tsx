@@ -1,7 +1,25 @@
-export default function Home() {
+import { requireViewer } from "@/lib/viewer";
+import { Header } from "./header";
+import { SearchForm } from "./search-form";
+
+export default async function Home() {
+  const { email, role } = await requireViewer();
   return (
-    <main>
-      <h1>BABDC Check-in</h1>
-    </main>
+    <>
+      <Header email={email} role={role} />
+      <main>
+        {role ? (
+          <>
+            <h1>Find an attendee</h1>
+            <SearchForm />
+          </>
+        ) : (
+          <>
+            <h1>Waiting for approval</h1>
+            <p>A lead has to approve your account before you can see anything. Reload once they have.</p>
+          </>
+        )}
+      </main>
+    </>
   );
 }
