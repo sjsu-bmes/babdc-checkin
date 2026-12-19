@@ -120,3 +120,24 @@ describe("leads", () => {
     expect((await admin.auth.admin.getUserById(data.user!.id)).data.user).toBeNull();
   });
 });
+
+describe("check-in", () => {
+  const target = "00000000-0000-4000-8000-000000000002";
+  const set = (c: SupabaseClient, done: boolean) =>
+    c.rpc("set_attendance", { target, step: "check_in", done });
+
+  it("is refused for signed-out and unapproved people", async () => {
+    expect((await set(client(), true)).error).not.toBeNull();
+    expect((await set(clients.pending, true)).error).not.toBeNull();
+    expect((await clients.pending.rpc("attendance_by", { target })).data).toEqual([]);
+  });
+
+  it("records once, shows who, and can be undone", async () => {
+    await set(clients.lead, false);
+    expect((await set(clients.registration, true)).data).toBe(true);
+    expect((await set(clients.advisor, true)).data).toBe(false);
+    const by = await clients.lead.rpc("attendance_by", { target });
+    expect(by.data?.[0].checked_in_by).toBe("registration@example.test");
+    expect((await set(clients.lead, false)).data).toBe(true);
+  });
+});

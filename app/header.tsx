@@ -3,12 +3,17 @@ import type { Role } from "@/lib/viewer";
 import { signOut } from "./actions";
 import { Brand } from "./brand";
 
-export function Header({ email, role, current }: { email?: string; role: Role | null; current?: "accounts" }) {
+export function Header({ email, role, current }: { email?: string; role: Role | null; current?: "accounts" | "scan" }) {
   return (
     <header className="site">
       <div className="bar">
       <Brand />
       <div className="row">
+        {role && (
+          <Link href="/scan" className="nav" aria-current={current === "scan" ? "page" : undefined}>
+            Scan
+          </Link>
+        )}
         {role === "lead" && <Link href="/accounts" className="nav" aria-current={current === "accounts" ? "page" : undefined}>
             Staff accounts
           </Link>}
