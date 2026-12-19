@@ -14,6 +14,47 @@ This repository is **public**.
 If something private is committed, deleting the file is not enough: it stays in the
 history. Change any exposed key right away and tell a lead.
 
+## Run it on your computer
+
+You need Node 22 or newer and Docker Desktop, running.
+
+```bash
+npm install
+npm run db:start    # local database; the first run downloads Docker images
+npm run env:local   # writes .env.local
+npm run seed        # fake attendees and test accounts
+npm run dev         # http://localhost:3000
+```
+
+Test accounts are in `scripts/fake-accounts.mjs` and exist only in the local database.
+Sign-up confirmation emails are caught locally at http://127.0.0.1:54324.
+`npm test` checks who can read and change data. `npm run db:reset` empties the database.
+
+## Who can see what
+
+| Account | Attendee details | Approve or remove people |
+|---|---|---|
+| Signed out or not yet approved | No | No |
+| Registration, advisor | Yes | No |
+| Lead | Yes | Yes |
+
+The database enforces this (`supabase/migrations`), not only the screens.
+
+## Setting up a hosted Supabase project (not done yet)
+
+- Keep email confirmation on, and set the minimum password length to 10.
+- Set the site URL to the app's address.
+- Copy `supabase/templates/confirmation.html` into the "Confirm signup" email template.
+- Add an email sender; the built-in one is heavily limited.
+- Make the first lead once, in the SQL editor, after they sign up and confirm their email.
+  Do not commit the address:
+
+```sql
+insert into public.staff (user_id, role)
+select id, 'lead' from auth.users
+where email = 'YOUR_EMAIL' and email_confirmed_at is not null;
+```
+
 ## Contributing
 
 Work on a branch and open a pull request. The `Guardrails` check fails if a data
