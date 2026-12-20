@@ -4,6 +4,7 @@ import QRCode from "qrcode";
 import { label, type Attendee } from "@/lib/attendee";
 import { requireViewer } from "@/lib/viewer";
 import { setAttendance } from "../../actions";
+import { emailQr } from "../../qr-emails/actions";
 import { Header } from "../../header";
 
 function when(value: string | null) {
@@ -55,6 +56,9 @@ export default async function AttendeePage({
         <h1>{a.name}</h1>
         {note === "already" && <p className="error">Already recorded by someone else. Check the times below.</p>}
         {note === "failed" && <p className="error">That did not save. Try again.</p>}
+        {note === "emailed" && <p className="success">QR code emailed.</p>}
+        {note === "emailfailed" && <p className="error">The email did not send. Try again in a minute.</p>}
+        {note === "noemail" && <p className="error">This person has no email on file.</p>}
         <div className="row">
           {steps.map((s) => (
             <form action={setAttendance} key={s.step}>
@@ -76,6 +80,17 @@ export default async function AttendeePage({
               </div>
             ))}
         </dl>
+        {role === "lead" && (
+          <form action={emailQr} className="row">
+            <input type="hidden" name="id" value={a.id} />
+            <button className="secondary" disabled={!a.email}>
+              {a.qr_emailed_at ? "Email QR code again" : "Email QR code"}
+            </button>
+            <span className="muted">
+              {!a.email ? "No email on file." : a.qr_emailed_at ? `Last emailed ${when(a.qr_emailed_at)}.` : "Not emailed yet."}
+            </span>
+          </form>
+        )}
         {qr && (
           <details>
             <summary>Show QR code</summary>

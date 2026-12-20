@@ -8,6 +8,7 @@ export type Attendee = {
   organization: string | null;
   checked_in_at: string | null;
   badge_picked_up_at: string | null;
+  qr_emailed_at?: string | null;
 };
 
 export function label(value: string) {
