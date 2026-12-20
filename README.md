@@ -40,6 +40,27 @@ Sign-up confirmation emails are caught locally at http://127.0.0.1:54324.
 
 The database enforces this (`supabase/migrations`), not only the screens.
 
+## Importing attendees
+
+Leads open **Import**, choose an Excel (.xlsx) or CSV file and match its columns (the screen
+guesses them from the titles). The file is read in the browser; only the rows you confirm go to the
+server, and nothing is saved until you press Import. A preview shows who is new, who changes and
+which rows are skipped.
+
+- People get a random ID the first time. Importing the same or an updated file again never
+  creates a second ID or touches check-in and badge records.
+- A row is the same person when the names match and the emails do not disagree. A different
+  name is a new person, even with the same email, because people can share an email.
+- A blank cell never erases saved details. Types (attendee, poster presenter, sponsor, volunteer)
+  are only added.
+- The logic is `import_attendees` in `supabase/migrations`; the preview and the import run the same code.
+- Poster categories: with a category column matched, anyone whose category mentions "poster"
+  becomes a poster presenter. A second company/school column is used when the company is empty.
+- Address, city, major, SJSU ID and similar columns are never imported.
+- One person at a time (invited speakers, panelists): leads use **Add a person** on the Import page.
+  Types include guest and advisor.
+- Keep real spreadsheets outside this folder. `.gitignore` and the Guardrails check block them.
+
 ## Approval emails
 
 A lead turns them on per lead under Staff accounts. The server needs `SUPABASE_SECRET_KEY`,
