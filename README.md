@@ -61,6 +61,18 @@ which rows are skipped.
   Types include guest, advisor and lead.
 - Keep real spreadsheets outside this folder. `.gitignore` and the Guardrails check block them.
 
+## Emailing QR codes
+
+Leads open **QR emails**. Send yourself a test, choose the groups (attendees and poster
+presenters are ticked by default), choose how many to send now, tick the confirmation and press
+Send. Each email holds one person's QR code and nothing else. The database marks people as sent as
+they are picked, so nobody is emailed twice, even with two leads pressing at once; anyone whose
+email fails is put back and retried next time. A lead can also email or resend one person from
+their page. The table shows how many people in each group have an email, so you can see who cannot be emailed.
+
+Resend's free plan allows about 100 emails a day (shared with the website), so large lists go out
+in batches. A batch is sent one email at a time and takes about a second per person.
+
 ## Approval emails
 
 A lead turns them on per lead under Staff accounts. The server needs `SUPABASE_SECRET_KEY`,
