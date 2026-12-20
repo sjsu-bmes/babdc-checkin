@@ -2,7 +2,8 @@ import { requireViewer } from "@/lib/viewer";
 import { Header } from "./header";
 import { SearchForm } from "./search-form";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ note?: string }> }) {
+  const { note } = await searchParams;
   const { email, role } = await requireViewer();
   return (
     <>
@@ -12,6 +13,7 @@ export default async function Home() {
           <>
             <p className="eyebrow">Check-in</p>
             <h1>Find an attendee</h1>
+            {note === "removed" && <p className="success">Person removed.</p>}
             <SearchForm />
           </>
         ) : (
