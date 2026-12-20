@@ -30,6 +30,11 @@ header.site { position: sticky; top: 0; z-index: 10; background: #fff; border-bo
 .brand img { height: 2.5rem; width: auto; }
 .brand span span { color: var(--ink-600); }
 .bar .muted { font-size: 0.875rem; overflow-wrap: anywhere; }
+details.account { position: relative; }
+details.account summary { list-style: none; cursor: pointer; padding: 0.5rem 0.25rem; font-size: 0.875rem; font-weight: 500; }
+details.account summary::-webkit-details-marker { display: none; }
+details.account summary::after { content: " \25BE"; }
+details.account .menu { position: absolute; right: 0; top: 100%; z-index: 20; display: grid; gap: 0.75rem; min-width: 15rem; max-width: 90vw; padding: 1rem; background: #fff; border: 1px solid var(--fog-200); border-radius: 0.5rem; box-shadow: 0 8px 24px rgb(15 42 32 / 12%); }
 a.nav { position: relative; padding: 0.5rem 0.25rem; font-size: 0.875rem; font-weight: 500; color: var(--ink-900); text-decoration: none; }
 a.nav[aria-current="page"] { color: var(--primary-700); }
 a.nav[aria-current="page"]::after { content: ""; position: absolute; inset: auto 0.25rem 0.125rem; height: 2px; border-radius: 2px; background: var(--gold-400); }
@@ -86,3 +91,8 @@ details summary { cursor: pointer; font-weight: 500; }
 .success { padding: 0.5rem 0.75rem; color: var(--primary-800); background: var(--fog-50); border: 1px solid var(--primary-600); border-radius: 0.375rem; }
 .mapping label { align-content: start; }
 .mapping select { width: 100%; }
+
+/* On a phone the Account link wraps to the left edge, so open its menu rightwards. */
+@media (max-width: 40rem) {
+  details.account .menu { right: auto; left: 0; }
+}

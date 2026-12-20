@@ -5,7 +5,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BABDC Check-in",
+  title: "BABDC 2027 Check-in",
   // Square icons from the conference website. The logo itself is not square, so it would stretch.
   icons: {
     icon: [

@@ -27,10 +27,15 @@ export function Header({ email, role, current }: { email?: string; role: Role | 
         {role === "lead" && <Link href="/accounts" className="nav" aria-current={current === "accounts" ? "page" : undefined}>
             Staff accounts
           </Link>}
-        <span className="muted">{email}</span>
-        <form action={signOut}>
-          <button className="secondary">Sign out</button>
-        </form>
+        <details className="account">
+          <summary>Account</summary>
+          <div className="menu">
+            <span className="muted">Signed in as {email}</span>
+            <form action={signOut}>
+              <button className="secondary">Sign out</button>
+            </form>
+          </div>
+        </details>
       </div>
       </div>
     </header>
