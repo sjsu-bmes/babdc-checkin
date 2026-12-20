@@ -61,6 +61,13 @@ which rows are skipped.
   Types include guest, advisor and lead.
 - Keep real spreadsheets outside this folder. `.gitignore` and the Guardrails check block them.
 
+## Fixing and removing people
+
+Leads see an **Edit** link on every person's page. It changes the name, email, company, role, type
+and sponsor level (blank boxes really clear the field), and has a **Remove person** button, behind a
+tick box, for duplicates and mistakes. Removing deletes the person and their check-in record, so
+their QR code stops working. Check-in marks and the QR ID are never changed by an edit.
+
 ## Emailing QR codes
 
 Leads open **QR emails**. Send yourself a test, choose the groups (attendees and poster

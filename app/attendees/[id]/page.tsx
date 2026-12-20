@@ -56,6 +56,7 @@ export default async function AttendeePage({
         <h1>{a.name}</h1>
         {note === "already" && <p className="error">Already recorded by someone else. Check the times below.</p>}
         {note === "failed" && <p className="error">That did not save. Try again.</p>}
+        {note === "saved" && <p className="success">Saved.</p>}
         {note === "emailed" && <p className="success">QR code emailed.</p>}
         {note === "emailfailed" && <p className="error">The email did not send. Try again in a minute.</p>}
         {note === "noemail" && <p className="error">This person has no email on file.</p>}
@@ -69,6 +70,7 @@ export default async function AttendeePage({
             </form>
           ))}
           <Link href="/scan">Scan next</Link>
+          {role === "lead" && <Link href={`/attendees/${a.id}/edit`}>Edit</Link>}
         </div>
         <dl className="card">
           {details
