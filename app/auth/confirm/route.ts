@@ -11,7 +11,10 @@ export async function GET(request: NextRequest) {
   const { data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
   if (!error && data.user) {
     // A mail problem must not block sign-up; the person still shows on the Staff accounts page.
-    await notifyLeads(data.user.id).catch(() => console.error("Could not send the approval email"));
+    await notifyLeads(data.user.id).catch((reason) =>
+      // The reason says which setting is wrong. These logs are only visible to the Vercel team.
+      console.error("Could not send the approval email:", reason?.code, reason?.message),
+    );
   }
   redirect(error ? "/login?link=invalid" : "/");
 }
