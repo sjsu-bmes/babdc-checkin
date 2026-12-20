@@ -58,7 +58,7 @@ which rows are skipped.
   becomes a poster presenter. A second company/school column is used when the company is empty.
 - Address, city, major, SJSU ID and similar columns are never imported.
 - One person at a time (invited speakers, panelists): leads use **Add a person** on the Import page.
-  Types include guest and advisor.
+  Types include guest, advisor and lead.
 - Keep real spreadsheets outside this folder. `.gitignore` and the Guardrails check block them.
 
 ## Approval emails

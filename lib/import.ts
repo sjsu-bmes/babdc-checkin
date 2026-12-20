@@ -4,7 +4,7 @@
 export type Cell = string | number | boolean | Date | null | undefined;
 export type Grid = string[][];
 
-export const ATTENDEE_TYPES = ["attendee", "poster_presenter", "sponsor", "volunteer", "advisor", "guest"] as const;
+export const ATTENDEE_TYPES = ["attendee", "poster_presenter", "sponsor", "volunteer", "advisor", "lead", "guest"] as const;
 export type AttendeeType = (typeof ATTENDEE_TYPES)[number];
 export const SPONSOR_LEVELS = ["diamond", "platinum", "gold", "silver"] as const;
 
