@@ -61,6 +61,13 @@ which rows are skipped.
   Types include guest, advisor and lead.
 - Keep real spreadsheets outside this folder. `.gitignore` and the Guardrails check block them.
 
+## Forgotten passwords
+
+The sign-in page has a **Forgot your password?** link. It emails a one-time link that signs the
+person in to a page where they choose a new password (at least 10 characters). The answer is the same
+whether or not the email has an account, so the page cannot be used to find out who is on staff. A
+reset does not approve anyone: a lead still has to approve new accounts.
+
 ## Fixing and removing people
 
 Leads see an **Edit** link on every person's page. It changes the name, email, company, role, type
@@ -91,6 +98,8 @@ Without them no email is sent. Locally, `npm run env:local` points them at the t
 - Keep email confirmation on, and set the minimum password length to 10.
 - Set the site URL to the app's address.
 - Copy `supabase/templates/confirmation.html` into the "Confirm signup" email template.
+- Copy `supabase/templates/recovery.html` into the "Reset password" email template (subject:
+  "Reset your BABDC check-in password"). Without it, reset links go to the wrong place.
 - Add an email sender; the built-in one is heavily limited.
 - Make the first lead once, in the SQL editor, after they sign up and confirm their email.
   Do not commit the address:

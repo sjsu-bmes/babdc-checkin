@@ -13,6 +13,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ n
           <>
             <p className="eyebrow">Check-in</p>
             <h1>Find an attendee</h1>
+            {note === "password" && <p className="success">Password changed.</p>}
             {note === "removed" && <p className="success">Person removed.</p>}
             <SearchForm />
           </>
