@@ -263,6 +263,10 @@
         "confirmation": {
           "subject": "Confirm your BABDC check-in account",
           "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "Reset your BABDC check-in password",
+          "content_path": "./supabase/templates/recovery.html"
         }
       },
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.

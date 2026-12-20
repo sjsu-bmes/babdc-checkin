@@ -31,6 +31,30 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   return { message: "Check your email and open the confirmation link. A lead then has to approve you." };
 }
 
+// Always gives the same answer, so nobody can use this to find out who has an account.
+export async function requestReset(_: FormState, form: FormData): Promise<FormState> {
+  const email = field(form, "email").trim();
+  if (email) {
+    const supabase = await supabaseServer();
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    if (error) console.error("Could not start a password reset:", error.code);
+  }
+  return { message: "If that email has an account, a reset link is on its way. It can take a few minutes. Check your spam folder." };
+}
+
+// The reset link signed the person in, so this only changes the password for that session.
+export async function setNewPassword(_: FormState, form: FormData): Promise<FormState> {
+  const password = field(form, "password");
+  if (password.length < 10) return { message: "Use a password of at least 10 characters." };
+  if (password !== field(form, "confirm")) return { message: "The two passwords do not match." };
+  const supabase = await supabaseServer();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { message: "This reset link has expired. Ask for a new one." };
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return { message: "Could not change the password. Pick a different one, or ask for a new link." };
+  redirect("/?note=password");
+}
+
 export async function signOut() {
   const supabase = await supabaseServer();
   await supabase.auth.signOut();
