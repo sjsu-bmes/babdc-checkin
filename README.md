@@ -61,6 +61,15 @@ which rows are skipped.
   Types include guest, advisor and lead.
 - Keep real spreadsheets outside this folder. `.gitignore` and the Guardrails check block them.
 
+## Counts, walk-ins and sponsors
+
+- The home page shows how many people are checked in and have their badge, with a breakdown by type.
+- **Add person** (leads and the registration team) adds someone at the door or an invited guest. It
+  never changes an existing person: a matching name is reported as already in the list. Editing and
+  removing stay lead-only.
+- **Manage > Sponsors** (leads) compares each sponsor's complimentary registrations (Diamond 6,
+  Platinum 4, Gold 3, Silver 2) with the people listed under the same company name. It only warns.
+
 ## Forgotten passwords
 
 The sign-in page has a **Forgot your password?** link. It emails a one-time link that signs the

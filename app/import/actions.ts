@@ -67,37 +67,3 @@ export async function previewImport(rows: ImportRow[], types: string[]) {
 export async function runImport(rows: ImportRow[], types: string[]) {
   return run(rows, types, false);
 }
-
-export type AddState = { message?: string; existingId?: string };
-
-// Someone added by hand, such as an invited speaker or panelist. It uses the same database function
-// as the import, so the same matching applies: adding someone already in the list changes nothing.
-export async function addPerson(_: AddState, form: FormData): Promise<AddState> {
-  const field = (name: string) => text(form.get(name));
-  const types = form.getAll("types").filter((t): t is string => typeof t === "string");
-  if (!field("name").trim()) return { message: "Enter a name." };
-
-  const reply = await run(
-    [
-      {
-        row: 1,
-        name: field("name"),
-        email: field("email"),
-        organization: field("organization"),
-        ticket_type: field("ticket_type"),
-        sponsor_level: field("sponsor_level"),
-      },
-    ],
-    types,
-    false,
-  );
-  if (!reply.ok) return { message: reply.message };
-
-  const outcome = reply.summary.rows[0];
-  if (outcome.action === "skipped") return { message: `Not added: ${outcome.note ?? "something is wrong with the details"}.` };
-  if (outcome.action === "new" && outcome.id) redirect(`/attendees/${outcome.id}`);
-  return {
-    message: outcome.action === "updated" ? "This person was already in the list. Their details were updated." : "This person is already in the list.",
-    existingId: outcome.id ?? undefined,
-  };
-}

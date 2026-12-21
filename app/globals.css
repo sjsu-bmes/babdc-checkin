@@ -96,3 +96,9 @@ details summary { cursor: pointer; font-weight: 500; }
 @media (max-width: 40rem) {
   details.account .menu { right: auto; left: 0; }
 }
+
+details.account summary[aria-current="page"] { color: var(--primary-700); }
+details.account .menu a.nav { padding: 0.25rem 0; }
+.tally { margin: 0; font-size: 1.125rem; }
+.tally strong { font: 700 1.5rem/1 var(--display); color: var(--primary-700); }
+.tally-card { margin-top: 1.5rem; }
