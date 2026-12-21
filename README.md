@@ -2,6 +2,9 @@
 
 Check-in app for BABDC, a student-run conference at SJSU.
 
+Picking this up, with any tool? Read [AGENTS.md](AGENTS.md) for the rules and commands, then
+[docs/HANDOFF.md](docs/HANDOFF.md) for what is built, what is live and what is left.
+
 ## Data rules
 
 This repository is **public**.
@@ -35,8 +38,9 @@ Sign-up confirmation emails are caught locally at http://127.0.0.1:54324.
 | Account | Attendee details | Approve or remove people |
 |---|---|---|
 | Signed out or not yet approved | No | No |
-| Registration, advisor | Yes | No |
-| Lead | Yes | Yes |
+| Advisor | Yes | No |
+| Registration | Yes, and can add walk-ins | No |
+| Lead | Yes, and can add, edit, remove, import and email QR codes | Yes |
 
 The database enforces this (`supabase/migrations`), not only the screens.
 
@@ -57,8 +61,8 @@ which rows are skipped.
 - Poster categories: with a category column matched, anyone whose category mentions "poster"
   becomes a poster presenter. A second company/school column is used when the company is empty.
 - Address, city, major, SJSU ID and similar columns are never imported.
-- One person at a time (invited speakers, panelists): leads use **Add a person** on the Import page.
-  Types include guest, advisor and lead.
+- One person at a time (walk-ins, invited speakers, panelists): **Add person** in the header (leads and
+  the registration team). Types include guest, speaker, advisor and lead.
 - Keep real spreadsheets outside this folder. `.gitignore` and the Guardrails check block them.
 
 ## Counts, walk-ins and sponsors
@@ -102,7 +106,7 @@ A lead turns them on per lead under Staff accounts. The server needs `SUPABASE_S
 `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` and `APP_URL` (see `.env.example`).
 Without them no email is sent. Locally, `npm run env:local` points them at the test inbox.
 
-## Setting up a hosted Supabase project (not done yet)
+## Setting up a hosted Supabase project (done for the live site; kept for rebuilding it)
 
 - Keep email confirmation on, and set the minimum password length to 10.
 - Set the site URL to the app's address.
