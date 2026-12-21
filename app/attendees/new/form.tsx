@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { label } from "@/lib/attendee";
 import { ATTENDEE_TYPES, SPONSOR_LEVELS } from "@/lib/import";
-import { addPerson, type AddState } from "../../import/actions";
+import { addPerson, type AddState } from "./actions";
 
-export function AddPersonForm() {
+export function AddPersonForm({ defaultType }: { defaultType: string }) {
   const [state, action, pending] = useActionState(addPerson, {} as AddState);
   return (
     <form action={action} className="stack">
@@ -31,7 +31,7 @@ export function AddPersonForm() {
         <div className="row checks">
           {ATTENDEE_TYPES.map((t) => (
             <label key={t} className="check">
-              <input type="checkbox" name="types" value={t} defaultChecked={t === "guest"} />
+              <input type="checkbox" name="types" value={t} defaultChecked={t === defaultType} />
               {label(t)}
             </label>
           ))}
